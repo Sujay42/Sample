@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DISTINCT — Beyond Surface</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=10" />
+</head>
+
+<body>
+  <main class="canvas">
+    <header class="top-bar">
+      <div class="top-spacer" aria-hidden="true"></div>
+
+      <nav class="top-nav" aria-label="Primary navigation">
+        <a href="#work">Work</a>
+        <a href="#approach">Approach</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="clock-badge" aria-label="Fixed local time in Paris">
+        <time datetime="11:56">11:56</time>
+        <span class="city">PARIS</span>
+      </div>
+    </header>
+
+    <section class="hero-stage" aria-label="Editorial centerpiece">
+      <div class="middle-row">
+        <p class="side-label side-left">Beyond Surface</p>
+
+        <div class="box-assembly">
+          <h1 class="title-distinct">DISTINCT</h1>
+
+          <figure class="center-square" id="centerSquare">
+            <img src="images/slide-3.jpg" alt="Nurse wearing pink ribbon" class="slide is-initial" />
+            <img src="images/slide-2.jpg" alt="Astronaut overlooking Earth" class="slide" />
+            <img src="images/slide-1.jpg" alt="Christmas snow globe" class="slide" />
+            <img src="images/slide-4.jpg" alt="Mon Petit Placement flag" class="slide" />
+            <img src="images/slide-5.jpg" alt="Portrait with futuristic glowing visor" class="slide" />
+            <span class="title-distinct is-outline" aria-hidden="true">DISTINCT</span>
+            <span class="subtitle-starts is-outline" aria-hidden="true">STARTS DEEP</span>
+          </figure>
+
+          <p class="subtitle-starts">STARTS DEEP</p>
+        </div>
+
+        <p class="side-label side-right">In-depth travelling</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll("#centerSquare .slide"));
+      if (slides.length < 2) return;
+
+      let current = 0;
+
+      function nextSlide() {
+        const prev = current;
+        current = (current + 1) % slides.length;
+
+        slides.forEach((slide) => {
+          slide.classList.remove("is-initial", "is-active", "is-prev");
+        });
+
+        slides[prev].classList.add("is-prev");
+        void slides[current].offsetWidth;
+        slides[current].classList.add("is-active");
+      }
+
+      setTimeout(() => {
+        nextSlide();
+      setInterval(nextSlide, 4600);
+    }, 4300);
+    }) ();
+  </script>
+</body>
+
+</html>
